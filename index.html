@@ -451,7 +451,7 @@ var CONFIG = {
   ATUALIZAR_A_CADA_MIN: 5,          /* de quanto em quanto tempo relê a planilha */
   DIAS_PROXIMOS: 7,                 /* quantos dias aparecem em "Próximos dias" */
   VOLTAR_AO_INICIO_SEG: 90,         /* sem toque por este tempo, volta para a tela inicial */
-  PASSAR_PAGINA_SEG: 12,            /* lista longa: rola sozinha a cada X segundos */
+  PASSAR_PAGINA_SEG: 0,             /* lista longa: rola sozinha a cada X segundos (0 = desligado, a tela fica parada) */
 
   /* Contagem de acessos para a página do administrador.
      Cole aqui o endereço do coletor (termina em /exec). Vazio = não registra nada. */
@@ -1036,6 +1036,7 @@ function rolavel(){
   return null;
 }
 function passarPagina(){
+  if(!CONFIG.PASSAR_PAGINA_SEG) return;
   if(Date.now()-ultimoToque<30000) return;
   var r=rolavel(); if(!r) return;
   var fim=r.scrollTop+r.clientHeight>=r.scrollHeight-4;
@@ -1060,7 +1061,7 @@ setInterval(function(){ if(M) desenhar(); },30000);
 setInterval(function(){
   if(estado.view!=="inicio"&&Date.now()-ultimoToque>CONFIG.VOLTAR_AO_INICIO_SEG*1000){ estado.view="inicio"; estado.zerar=true; desenhar(); }
 },5000);
-setInterval(passarPagina,CONFIG.PASSAR_PAGINA_SEG*1000);
+if(CONFIG.PASSAR_PAGINA_SEG>0) setInterval(passarPagina,CONFIG.PASSAR_PAGINA_SEG*1000);
 setInterval(trocarAviso,Math.max(4,CONFIG.AVISO_TROCA_SEG)*1000);
 setInterval(carregar,CONFIG.ATUALIZAR_A_CADA_MIN*60000);
 
