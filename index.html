@@ -23,7 +23,8 @@
 html{font-size:1.25vw}                       /* 24px em tela Full HD */
 @media (max-width:1120px){html{font-size:14px}}
 @media (min-width:2560px){html{font-size:32px}}
-body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--fundo);color:var(--texto);
+html,body{height:100%}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--fundo);color:var(--texto);
   font-family:var(--fonte);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 button{font-family:inherit;cursor:pointer}
 
@@ -149,7 +150,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:1rem 1.6rem 
 .titulo-tela .ic svg{width:1.7rem;height:1.7rem}
 .prox-cat{font-size:1.25rem;color:var(--texto-suave);margin:0 0 .7rem}
 .prox-cat b{color:var(--texto)}
-.contato{display:flex;align-items:center;justify-content:center;padding:.6rem 1rem;background:#fff;border-top:1px solid #e5e1d6;font-size:1.1rem;color:var(--texto-suave);text-align:center}
+.contato{display:flex;align-items:center;justify-content:center;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #e5e1d6;font-size:1.1rem;color:var(--texto-suave);text-align:center}
 .contato svg{width:1.3rem;height:1.3rem;margin-right:.6rem;color:var(--primaria);flex:none}
 .contato b{color:var(--texto);margin:0 .25rem}
 /* aviso importante (aba Avisos da planilha) */
