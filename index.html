@@ -20,7 +20,7 @@
   --fonte:"Segoe UI","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{font-size:1.25vw}                       /* 24px em tela Full HD */
+html{font-size:1.25vw;font-size:min(1.25vw,2.05vh)}  /* ~22px em tela Full HD; encolhe sozinho se a janela for mais baixa (barra do navegador), para as categorias caberem sem rolar */
 @media (max-width:1120px){html{font-size:14px}}
 @media (min-width:2560px){html{font-size:32px}}
 html,body{height:100%}
